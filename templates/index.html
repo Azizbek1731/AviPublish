@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>AviPublish – Ilm yo‘lida siz bilan!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="{{ url_for('index') }}" class="logo">
+            <div class="logo-mark">A</div>
+            <div class="logo-text">
+                <span class="logo-title">AviPublish</span>
+                <span class="logo-sub">Ilm yo‘lida siz bilan</span>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#services">Xizmatlar</a>
+            <a href="#benefits">Afzalliklar</a>
+            <a href="#process">Jarayon</a>
+        </nav>
+
+        {% if g.user %}
+            <a href="{{ url_for('dashboard') }}" class="nav-cta">Shaxsiy kabinet</a>
+        {% else %}
+            <!-- Siz so'ragan o'zgarish: tepada faqat Kirish / Ro'yxatdan o'tish -->
+            <a href="{{ url_for('login') }}" class="nav-cta">Kirish / ro‘yxatdan o‘tish</a>
+        {% endif %}
+
+        <button class="burger" id="burgerBtn" aria-label="Menyuni ochish">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Flash xabarlar -->
+<div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-chip">
+                    <span class="hero-chip-icon">📚</span>
+                    <span>AviPublish – Educational & Scientific Services</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="gradient">AviPublish</span> – ilm yo‘lida doimo yoningizda!
+                </h1>
+                <p class="hero-subtitle">
+                    Ilmiy maqola, tezis, referat, kitob yozish va tahrirlash, O‘zbek–Ingliz–Rus tarjimalari,
+                    zamonaviy prezentatsiyalar, logotip va branding – hammasi bir joyda.
+                </p>
+                <div class="hero-actions">
+                    {% if g.user %}
+                        <a href="{{ url_for('dashboard') }}" class="btn-primary">Shaxsiy akkauntga o‘tish</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn-primary">Kirish / ro‘yxatdan o‘tish</a>
+                    {% endif %}
+                    <a href="#services" class="btn-secondary">Xizmatlar bilan tanishish</a>
+                </div>
+                <p class="hero-note">
+                    <strong>Maxfiylik kafolatlanadi.</strong> Matn va fayllaringiz uchinchi shaxslarga berilmaydi.
+                </p>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <div class="hero-mini-logo">
+                        <div class="mini-mark">A</div>
+                        <div>
+                            <div class="mini-title">AviPublish</div>
+                            <div class="mini-sub">Ilmiy & ijodiy yechimlar</div>
+                        </div>
+                    </div>
+                    <span class="hero-badge">Onlayn & oflayn hamkorlik</span>
+                </div>
+                <ul class="hero-services">
+                    <li><span class="hero-icon">✍️</span>Ilmiy maqola, tezis, referat yozish</li>
+                    <li><span class="hero-icon">🌍</span>O‘zbek – Ingliz – Rus tarjimalari</li>
+                    <li><span class="hero-icon">📊</span>Konferensiya va himoyalar uchun prezentatsiyalar</li>
+                    <li><span class="hero-icon">🎨</span>Logotip, banner va social media dizayni</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xizmatlar -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Xizmatlar</p>
+                <h2 class="section-title">AviPublish sizga nimalarni taklif etadi?</h2>
+                <p class="section-subtitle">
+                    Talabalar, tadqiqotchilar, o‘qituvchilar va loyihalar uchun ilmiy, tarjima va dizayn xizmatlarini bir joyda jamladik.
+                </p>
+            </div>
+            <div class="grid-3">
+                <article class="card">
+                    <div class="card-icon">✍️</div>
+                    <h3 class="card-title">Ilmiy ishlar</h3>
+                    <p class="card-text">Maqola, tezis, referat, kurs ishi va bitiruv ishlarini yozish va tahrirlash.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">📖</div>
+                    <h3 class="card-title">Kitoblar</h3>
+                    <p class="card-text">Darslik va monografiyalar uchun tuzilma, matn va ilmiy tahrir.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">🌍</div>
+                    <h3 class="card-title">Tarjima</h3>
+                    <p class="card-text">O‘zbek ↔ Ingliz ↔ Rus tillarida ilmiy va texnik tarjimalar.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">📊</div>
+                    <h3 class="card-title">Prezentatsiyalar</h3>
+                    <p class="card-text">Himoya va konferensiyalar uchun minimalistik, kuchli slaydlar.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3 class="card-title">Branding</h3>
+                    <p class="card-text">Logotip, banner, social media postlar va boshqalar.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3 class="card-title">Konsultatsiya</h3>
+                    <p class="card-text">Ilmiy ish rejasini tuzish, jurnal tanlash va formatlash bo‘yicha maslahat.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Afzalliklar -->
+    <section id="benefits" class="section section-soft">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Afzalliklar</p>
+                <h2 class="section-title">Nega aynan AviPublish?</h2>
+                <p class="section-subtitle">
+                    Sifat, tezkorlik va ishonchlilik – har bir loyihada bizning asosiy tamoyillarimiz.
+                </p>
+            </div>
+            <div class="benefits-grid">
+                <article class="benefit">
+                    <h3>Ilmiy yondashuv</h3>
+                    <p>Matnlar ilmiy uslub va rasmiy talablarga mos yoziladi.</p>
+                </article>
+                <article class="benefit">
+                    <h3>Tezkor bajarish</h3>
+                    <p>Kelishilgan muddatga qat’iy amal qilamiz.</p>
+                </article>
+                <article class="benefit">
+                    <h3>Maxfiylik</h3>
+                    <p>Fayllaringiz xavfsiz saqlanadi, uchinchi shaxslarga berilmaydi.</p>
+                </article>
+                <article class="benefit">
+                    <h3>Moslashuvchan paketlar</h3>
+                    <p>Ish hajmi va murakkabligiga qarab qulay narxlar.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jarayon -->
+    <section id="process" class="section">
+        <div class="container">
+            <div class="section-head">
+                <p class="section-kicker">Jarayon</p>
+                <h2 class="section-title">3 qadamda tayyor natija</h2>
+            </div>
+            <div class="grid-3">
+                <article class="card">
+                    <div class="card-icon">1</div>
+                    <h3 class="card-title">Talablarni yuboring</h3>
+                    <p class="card-text">Mavzu, til, hajm va muddatni ko‘rsatib murojaat qilasiz.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">2</div>
+                    <h3 class="card-title">Loyiha ustida ishlash</h3>
+                    <p class="card-text">Mutaxassislar reja asosida ishni bajaradi.</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">3</div>
+                    <h3 class="card-title">Tekshiruv va topshirish</h3>
+                    <p class="card-text">Siz bilan kelishilgan shaklda tayyor natija taqdim etiladi.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© <span id="year"></span> AviPublish. Barcha huquqlar himoyalangan.</span>
+        <span>Sayt: bosh sahifa & shaxsiy akkaunt uchun demo loyiha</span>
+    </div>
+</footer>
+</body>
+</html>

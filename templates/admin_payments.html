@@ -1,0 +1,50 @@
+{% extends "layout_base.html" %}
+{% block title %}Superadmin – To‘lovlar{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Superadmin</p>
+    <h1 class="section-title">To‘lovlar (tanga hisobini to‘ldirish)</h1>
+  </div>
+
+  <section class="dashboard-card">
+    {% if payments %}
+      <div class="posts-list">
+        {% for p in payments %}
+          <article class="post-item">
+            <div class="post-header">
+              <div>
+                <div class="post-title">
+                  #{{ p["id"] }} – {{ p["user_name"] }} ({{ p["user_email"] }}) –
+                  {{ p["amount"] }} tanga – holat: {{ p["status"] }}
+                </div>
+                <div class="post-meta">
+                  {{ p["created_at"] }}
+                </div>
+              </div>
+            </div>
+
+            {% if p["receipt_path"] %}
+              <p class="form-note">
+                Kvitansiya:
+                <a href="{{ url_for('uploaded_file', filename=p['receipt_path']) }}" target="_blank">
+                  ko‘rish / yuklash
+                </a>
+              </p>
+            {% endif %}
+
+            <form method="post" style="margin-top:0.4rem; display:flex; gap:0.5rem;">
+              <input type="hidden" name="payment_id" value="{{ p['id'] }}">
+              <button type="submit" name="action" value="approve" class="btn-primary" style="flex:1;">Tasdiqlash</button>
+              <button type="submit" name="action" value="reject" class="btn-secondary" style="flex:1;">Rad etish</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="form-note">Hozircha to‘lov so‘rovlari yo‘q.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

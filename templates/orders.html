@@ -1,0 +1,113 @@
+{% extends "layout_base.html" %}
+{% block title %}Buyurtmalarim – AviPublish{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Buyurtmalar</p>
+    <h1 class="section-title">Buyurtmalarim</h1>
+    <p class="section-subtitle">
+      Yangi buyurtma berish va eski buyurtmalar holatini kuzatish mumkin.
+    </p>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Yangi buyurtma -->
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Yangi buyurtma berish</h2>
+      <form method="post">
+        <div class="form-group">
+          <label for="order_type">Buyurtma turi</label>
+          <select id="order_type" name="order_type">
+            {% for key, data in order_types.items() %}
+              <option value="{{ key }}">
+                {{ data.label }} – {{ data.price }} tanga
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="title">Sarlavha</label>
+          <input type="text" id="title" name="title" placeholder="Masalan: 'Pediatriya bo‘yicha maqola'" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Izoh (talablar, muddat va hokazo)</label>
+          <textarea id="description" name="description" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Buyurtma berish</button>
+        <p class="form-note">
+          Buyurtma tasdiqlanganda hisobingizdan kerakli miqdordagi tanga yechiladi
+          va ma'lumotlar Telegram botga yuboriladi.
+        </p>
+      </form>
+    </section>
+
+    <!-- Buyurtmalar ro'yxati -->
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Mening buyurtmalarim</h2>
+
+      {% if orders %}
+        <div class="posts-list">
+          {% for o in orders %}
+            <article class="post-item">
+              <div class="post-header">
+                <div>
+                  <div class="post-title">
+                    {{ order_types[o["order_type"]].label if o["order_type"] in order_types else o["order_type"] }}
+                    – {{ o["title"] }}
+                  </div>
+                  <div class="post-meta">
+                    ID: {{ o["id"] }} |
+                    Status: {{ o["status"] }} |
+                    Narx: {{ o["price"] }} tanga |
+                    {{ o["created_at"] }}
+                  </div>
+                </div>
+              </div>
+              <div class="post-body">
+                {{ o["description"] }}
+              </div>
+
+              {% if o["result_path"] %}
+                <p class="form-note">
+                  Natija / link: {{ o["result_path"] }}
+                </p>
+              {% endif %}
+
+              <form method="post" action="{{ url_for('request_revision', order_id=o['id']) }}" class="delete-post-form" style="margin-top:0.3rem;">
+                <div class="form-group">
+                  <label for="rev-{{ o['id'] }}">Agar yoqmasa, o‘zgartirish uchun izoh qoldirishingiz mumkin:</label>
+                  <textarea id="rev-{{ o['id'] }}" name="comment" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn-secondary full-width">
+                  O‘zgartirish so‘rash
+                </button>
+              </form>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="form-note">Hozircha buyurtma bermagansiz.</p>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}
+<nav class="account-nav">
+  <a href="{{ url_for('dashboard') }}"
+     class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+    Yangiliklar
+  </a>
+  <a href="{{ url_for('dashboard_orders') }}"
+     class="{% if request.endpoint == 'dashboard_orders' %}active{% endif %}">
+    Buyurtmalarim
+  </a>
+  <a href="{{ url_for('dashboard_payments') }}"
+     class="{% if request.endpoint == 'dashboard_payments' %}active{% endif %}">
+    To‘lov (tanga)
+  </a>
+  <a href="{{ url_for('dashboard_settings') }}"
+     class="{% if request.endpoint == 'dashboard_settings' %}active{% endif %}">
+    Sozlamalar
+  </a>
+</nav>

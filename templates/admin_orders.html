@@ -1,0 +1,64 @@
+{% extends "layout_base.html" %}
+{% block title %}Superadmin – Buyurtmalar{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Superadmin</p>
+    <h1 class="section-title">Buyurtmalar</h1>
+  </div>
+
+  <section class="dashboard-card">
+    {% if orders %}
+      <div class="posts-list">
+        {% for o in orders %}
+          <article class="post-item">
+            <div class="post-header">
+              <div>
+                <div class="post-title">
+                  #{{ o["id"] }} –
+                  {{ order_types[o["order_type"]].label if o["order_type"] in order_types else o["order_type"] }}
+                  – {{ o["title"] }}
+                </div>
+                <div class="post-meta">
+                  {{ o["created_at"] }} |
+                  {{ o["user_name"] }} ({{ o["user_email"] }}) |
+                  Narx: {{ o["price"] }} tanga |
+                  Status: {{ o["status"] }}
+                </div>
+              </div>
+            </div>
+            <div class="post-body">
+              {{ o["description"] }}
+            </div>
+            {% if o["result_path"] %}
+              <p class="form-note">Natija/link: {{ o["result_path"] }}</p>
+            {% endif %}
+
+            <form method="post" style="margin-top:0.5rem;">
+              <input type="hidden" name="order_id" value="{{ o['id'] }}">
+              <div class="form-group">
+                <label for="status-{{ o['id'] }}">Statusni o‘zgartirish</label>
+                <select id="status-{{ o['id'] }}" name="status">
+                  <option value="new" {% if o["status"]=="new" %}selected{% endif %}>new</option>
+                  <option value="in_progress" {% if o["status"]=="in_progress" %}selected{% endif %}>in_progress</option>
+                  <option value="completed" {% if o["status"]=="completed" %}selected{% endif %}>completed</option>
+                  <option value="revision_requested" {% if o["status"]=="revision_requested" %}selected{% endif %}>revision_requested</option>
+                  <option value="cancelled" {% if o["status"]=="cancelled" %}selected{% endif %}>cancelled</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="res-{{ o['id'] }}">Natija / link (masalan, Google Drive yoki fayl nomi)</label>
+                <textarea id="res-{{ o['id'] }}" name="result_text" rows="2">{{ o["result_path"] or "" }}</textarea>
+              </div>
+              <button type="submit" class="btn-primary full-width">Saqlash</button>
+            </form>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="form-note">Hozircha buyurtmalar yo‘q.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

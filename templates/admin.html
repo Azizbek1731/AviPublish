@@ -1,0 +1,51 @@
+{% extends "layout_base.html" %}
+{% block title %}Superadmin – AviPublish{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Superadmin</p>
+    <h1 class="section-title">AviPublish boshqaruv paneli</h1>
+    <p class="section-subtitle">
+      Bu bo‘limda foydalanuvchilar, buyurtmalar, to‘lovlar va yangiliklar bilan ishlaysiz.
+    </p>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Statistika</h2>
+      <p><strong>Foydalanuvchilar:</strong> {{ users_count }}</p>
+      <p><strong>Buyurtmalar:</strong> {{ orders_count }}</p>
+      <p><strong>Kutilayotgan to‘lovlar:</strong> {{ payments_pending }}</p>
+
+      <div style="margin-top:0.8rem;">
+        <a href="{{ url_for('admin_posts') }}" class="btn-secondary">Yangiliklar</a>
+        <a href="{{ url_for('admin_orders') }}" class="btn-secondary">Buyurtmalar</a>
+        <a href="{{ url_for('admin_payments') }}" class="btn-secondary">To‘lovlar</a>
+      </div>
+    </section>
+
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">So‘nggi buyurtmalar</h2>
+      {% if recent_orders %}
+        <div class="posts-list">
+          {% for o in recent_orders %}
+            <article class="post-item">
+              <div class="post-header">
+                <div>
+                  <div class="post-title">{{ o["title"] }}</div>
+                  <div class="post-meta">
+                    ID: {{ o["id"] }} | {{ o["user_name"] }} | status: {{ o["status"] }} | {{ o["created_at"] }}
+                  </div>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="form-note">Hozircha buyurtmalar yo‘q.</p>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

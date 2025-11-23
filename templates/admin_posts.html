@@ -1,0 +1,53 @@
+{% extends "layout_base.html" %}
+{% block title %}Superadmin – Yangiliklar{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Superadmin</p>
+    <h1 class="section-title">Yangiliklar (postlar)</h1>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Yangi post qo‘shish</h2>
+      <form method="post">
+        <div class="form-group">
+          <label for="title">Sarlavha</label>
+          <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+          <label for="content">Matn</label>
+          <textarea id="content" name="content" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Postni saqlash</button>
+      </form>
+    </section>
+
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Mavjud postlar</h2>
+      {% if posts %}
+        <div class="posts-list">
+          {% for p in posts %}
+            <article class="post-item">
+              <div class="post-header">
+                <div>
+                  <div class="post-title">{{ p["title"] }}</div>
+                  <div class="post-meta">
+                    {{ p["created_at"] }} | muallif: {{ p["author_name"] }}
+                  </div>
+                </div>
+                <form method="post" action="{{ url_for('admin_delete_post', post_id=p['id']) }}" class="delete-post-form">
+                  <button type="submit" class="delete-btn">O‘chirish</button>
+                </form>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="form-note">Hali post qo‘shilmagan.</p>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

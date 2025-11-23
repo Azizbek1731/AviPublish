@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}AviPublish{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">
+        <span class="logo-title">AviPublish</span>
+        <span class="logo-sub">Ilm yo‘lida siz bilan</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="{{ url_for('index') }}#services">Xizmatlar</a>
+      <a href="{{ url_for('index') }}#process">Jarayon</a>
+      {% if g.user %}
+        <a href="{{ url_for('dashboard') }}">Akkaunt</a>
+        {% if g.user["is_admin"] %}
+          <a href="{{ url_for('admin_dashboard') }}">Superadmin</a>
+        {% endif %}
+      {% endif %}
+    </nav>
+
+    {% if g.user %}
+      <a href="{{ url_for('logout') }}" class="nav-cta">Chiqish</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="nav-cta">Kirish / ro‘yxatdan o‘tish</a>
+    {% endif %}
+
+    <button class="burger" id="burgerBtn" aria-label="Menyuni ochish">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="flash-container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</div>
+
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span id="year"></span> AviPublish. Barcha huquqlar himoyalangan.</span>
+  </div>
+</footer>
+</body>
+</html>

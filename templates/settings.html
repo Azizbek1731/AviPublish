@@ -1,0 +1,67 @@
+{% extends "layout_base.html" %}
+{% block title %}Akkaunt sozlamalari – AviPublish{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Sozlamalar</p>
+    <h1 class="section-title">Shaxsiy akkaunt sozlamalari</h1>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Profil ma’lumotlari</h2>
+      <form method="post">
+        <input type="hidden" name="action" value="profile">
+        <div class="form-group">
+          <label for="name">Ism familya</label>
+          <input type="text" id="name" name="name" value="{{ g.user['name'] }}" required>
+        </div>
+        <div class="form-group">
+          <label>Email (o‘zgartirib bo‘lmaydi)</label>
+          <input type="email" value="{{ g.user['email'] }}" disabled>
+        </div>
+        <button type="submit" class="btn-primary full-width">Profilni saqlash</button>
+      </form>
+    </section>
+
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Parolni o‘zgartirish</h2>
+      <form method="post">
+        <input type="hidden" name="action" value="password">
+        <div class="form-group">
+          <label for="current_password">Joriy parol</label>
+          <input type="password" id="current_password" name="current_password" required>
+        </div>
+        <div class="form-group">
+          <label for="new_password">Yangi parol</label>
+          <input type="password" id="new_password" name="new_password" required>
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Yangi parolni takrorlash</label>
+          <input type="password" id="confirm_password" name="confirm_password" required>
+        </div>
+        <button type="submit" class="btn-primary full-width">Parolni yangilash</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}
+<nav class="account-nav">
+  <a href="{{ url_for('dashboard') }}"
+     class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+    Yangiliklar
+  </a>
+  <a href="{{ url_for('dashboard_orders') }}"
+     class="{% if request.endpoint == 'dashboard_orders' %}active{% endif %}">
+    Buyurtmalarim
+  </a>
+  <a href="{{ url_for('dashboard_payments') }}"
+     class="{% if request.endpoint == 'dashboard_payments' %}active{% endif %}">
+    To‘lov (tanga)
+  </a>
+  <a href="{{ url_for('dashboard_settings') }}"
+     class="{% if request.endpoint == 'dashboard_settings' %}active{% endif %}">
+    Sozlamalar
+  </a>
+</nav>

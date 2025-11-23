@@ -1,0 +1,101 @@
+{% extends "layout_base.html" %}
+{% block title %}Shaxsiy akkaunt – AviPublish{% endblock %}
+
+{% block content %}
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Shaxsiy akkaunt</p>
+    <h1 class="section-title">Assalomu alaykum, {{ g.user["name"] }}!</h1>
+    <p class="section-subtitle">
+      Bu yerda balans, yangiliklar va buyurtmalar holatini ko‘rishingiz mumkin.
+    </p>
+  </div>
+
+  <!-- YANGI: akkaunt bo'limlari -->
+  <nav class="account-nav">
+    ...
+  </nav>
+
+  <div class="dashboard-grid">
+    ...
+  </div>
+</section>
+
+<section class="dashboard-container">
+  <div class="section-head">
+    <p class="section-kicker">Shaxsiy akkaunt</p>
+    <h1 class="section-title">Assalomu alaykum, {{ g.user["name"] }}!</h1>
+    <p class="section-subtitle">
+      Bu yerda balans, yangiliklar va buyurtmalar holatini ko‘rishingiz mumkin.
+    </p>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Hisob holati</h2>
+      <p><strong>Balans:</strong> {{ g.user["balance"] }} tanga</p>
+      <p class="form-note">1 so‘m = 1 tanga. Tangalar buyurtma berishda avtomatik yechib olinadi.</p>
+
+      <div style="margin-top:0.8rem;">
+        <a href="{{ url_for('dashboard_payments') }}" class="btn-primary">Hisobni to‘ldirish</a>
+        <a href="{{ url_for('dashboard_orders') }}" class="btn-secondary" style="margin-left:0.3rem;">
+          Buyurtmalarim ({{ orders_count }})
+        </a>
+      </div>
+    </section>
+
+    <section class="dashboard-card">
+      <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Tez menyu</h2>
+      <ul class="hero-services">
+        <li><a href="{{ url_for('dashboard_orders') }}"><span class="hero-icon">📝</span>Yangi buyurtma berish</a></li>
+        <li><a href="{{ url_for('dashboard_payments') }}"><span class="hero-icon">💳</span>Hisobni to‘ldirish</a></li>
+        <li><a href="{{ url_for('dashboard_settings') }}"><span class="hero-icon">⚙️</span>Akkaunt sozlamalari</a></li>
+        {% if g.user["is_admin"] %}
+        <li><a href="{{ url_for('admin_dashboard') }}"><span class="hero-icon">🛠</span>Superadmin paneli</a></li>
+        {% endif %}
+      </ul>
+    </section>
+  </div>
+
+  <section class="dashboard-card" style="margin-top:1.5rem;">
+    <h2 class="section-title" style="font-size:1.1rem;margin-bottom:0.5rem;">Yangiliklar</h2>
+    {% if posts %}
+      <div class="posts-list">
+        {% for p in posts %}
+          <article class="post-item">
+            <div class="post-header">
+              <div>
+                <div class="post-title">{{ p["title"] }}</div>
+                <div class="post-meta">{{ p["created_at"] }}</div>
+              </div>
+            </div>
+            <div class="post-body">
+              {{ p["content"] }}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="form-note">Hozircha yangiliklar yo‘q.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}
+<nav class="account-nav">
+  <a href="{{ url_for('dashboard') }}"
+     class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+    Yangiliklar
+  </a>
+  <a href="{{ url_for('dashboard_orders') }}"
+     class="{% if request.endpoint == 'dashboard_orders' %}active{% endif %}">
+    Buyurtmalarim
+  </a>
+  <a href="{{ url_for('dashboard_payments') }}"
+     class="{% if request.endpoint == 'dashboard_payments' %}active{% endif %}">
+    To‘lov (tanga)
+  </a>
+  <a href="{{ url_for('dashboard_settings') }}"
+     class="{% if request.endpoint == 'dashboard_settings' %}active{% endif %}">
+    Sozlamalar
+  </a>
+</nav>

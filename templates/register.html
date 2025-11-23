@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Ro‘yxatdan o‘tish – AviPublish</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="{{ url_for('index') }}" class="logo">
+            <div class="logo-mark">A</div>
+            <div class="logo-text">
+                <span class="logo-title">AviPublish</span>
+                <span class="logo-sub">Ilm yo‘lida siz bilan</span>
+            </div>
+        </a>
+        <nav class="nav-links" id="navLinks">
+            <a href="{{ url_for('index') }}#services">Xizmatlar</a>
+            <a href="{{ url_for('index') }}#process">Jarayon</a>
+        </nav>
+        <button class="burger" id="burgerBtn" aria-label="Menyuni ochish">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main class="auth-page">
+    <div class="container">
+        <div class="auth-card">
+            <h1 class="auth-title">Ro‘yxatdan o‘tish</h1>
+            <p class="auth-subtitle">
+                Shaxsiy akkaunt ochish uchun ma’lumotlaringizni kiriting. E-pochta keyinchalik kirish uchun ishlatiladi.
+            </p>
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="name">To‘liq ism</label>
+                    <input type="text" id="name" name="name" placeholder="Ism Familiya" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-pochta</label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <input type="password" id="password" name="password" placeholder="Kamida 6 ta belgi" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm">Parolni tasdiqlash</label>
+                    <input type="password" id="confirm" name="confirm" placeholder="Parolni takrorlang" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Ro‘yxatdan o‘tish</button>
+            </form>
+
+            <p class="auth-switch">
+                Allaqachon akkauntingiz bormi?
+                <a href="{{ url_for('login') }}">Kirish</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© <span id="year"></span> AviPublish</span>
+    </div>
+</footer>
+</body>
+</html>
